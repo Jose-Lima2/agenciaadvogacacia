@@ -1,22 +1,53 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
+  const [activeSection, setActiveSection] = useState("inicio");
 
   const navigation = [
-    { name: "Início", path: "/" },
-    { name: "Sobre", path: "/sobre" },
-    { name: "Time", path: "/time" },
-    { name: "Áreas de Atuação", path: "/areas" },
-    { name: "Contato", path: "/contato" },
+    { name: "Início", path: "#inicio" },
+    { name: "Sobre", path: "#sobre" },
+    { name: "Time", path: "#time" },
+    { name: "Áreas de Atuação", path: "#areas" },
+    { name: "Contato", path: "#contato" },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["inicio", "sobre", "time", "areas", "contato"];
+      const scrollPosition = window.scrollY + 100;
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    setIsMenuOpen(false);
+    const targetId = path.substring(1);
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const isActive = (path: string) => `#${activeSection}` === path;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -33,9 +64,10 @@ const Header = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navigation.map((item) => (
-              <Link
+              <a
                 key={item.name}
-                to={item.path}
+                href={item.path}
+                onClick={(e) => handleClick(e, item.path)}
                 className={`text-sm font-medium transition-colors relative group ${
                   isActive(item.path) ? "text-gold" : "text-foreground hover:text-gold"
                 }`}
@@ -46,14 +78,14 @@ const Header = () => {
                     isActive(item.path) ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
-              </Link>
+              </a>
             ))}
           </div>
 
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button variant="hero" size="default" asChild>
-              <Link to="/contato">Agendar Consulta</Link>
+              <a href="#contato" onClick={(e) => handleClick(e, "#contato")}>Agendar Consulta</a>
             </Button>
           </div>
 
@@ -79,10 +111,10 @@ const Header = () => {
             >
               <div className="pt-4 pb-2 space-y-2">
                 {navigation.map((item) => (
-                  <Link
+                  <a
                     key={item.name}
-                    to={item.path}
-                    onClick={() => setIsMenuOpen(false)}
+                    href={item.path}
+                    onClick={(e) => handleClick(e, item.path)}
                     className={`block py-2 px-4 rounded-md text-sm font-medium transition-colors ${
                       isActive(item.path)
                         ? "bg-gold/10 text-gold"
@@ -90,12 +122,12 @@ const Header = () => {
                     }`}
                   >
                     {item.name}
-                  </Link>
+                  </a>
                 ))}
                 <Button variant="hero" size="default" className="w-full mt-2" asChild>
-                  <Link to="/contato" onClick={() => setIsMenuOpen(false)}>
+                  <a href="#contato" onClick={(e) => handleClick(e, "#contato")}>
                     Agendar Consulta
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </motion.div>
