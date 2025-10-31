@@ -200,7 +200,7 @@ const Home = () => {
     {
       icon: MapPin,
       title: "Endereço",
-      content: "Rua da Justiça, 123 - Centro\nSão Paulo - SP, 01000-000",
+      content: "R. Piauí, 490 - Sala 10 - Centro\nImperatriz - MA, 65907-100",
     },
     {
       icon: Phone,
@@ -765,7 +765,7 @@ const Home = () => {
               <MapPin className="h-16 w-16 text-gold mx-auto mb-4" />
               <p className="text-lg font-semibold">Localização do Escritório</p>
               <p className="text-sm text-muted-foreground">
-                Rua da Justiça, 123 - Centro, São Paulo - SP
+                R. Piauí, 490 - Sala 10 - Centro, Imperatriz - MA
               </p>
             </div>
           </div>

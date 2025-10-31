@@ -57,7 +57,7 @@ const Header = () => {
           <Link to="/" className="flex items-center gap-2 group">
             <Scale className="h-8 w-8 text-gold transition-transform duration-300 group-hover:scale-110" />
             <span className="font-serif text-xl font-bold text-foreground">
-              Advocacia & <span className="text-gold">Associados</span>
+              Andrade & <span className="text-gold">Alencar</span>
             </span>
           </Link>
 

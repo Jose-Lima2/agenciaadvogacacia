@@ -41,7 +41,7 @@ const Footer = () => {
             <div className="flex items-center gap-2">
               <Scale className="h-8 w-8 text-gold" />
               <span className="font-serif text-lg font-bold text-foreground">
-                Advocacia & <span className="text-gold">Associados</span>
+                Andrade & <span className="text-gold">Alencar</span>
               </span>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -73,7 +73,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 text-gold mt-0.5 flex-shrink-0" />
-                <span>Rua da Justiça, 123<br />Centro, São Paulo - SP</span>
+                <span>R. Piauí, 490 - Sala 10<br />Centro, Imperatriz - MA</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4 text-gold flex-shrink-0" />
@@ -112,7 +112,7 @@ const Footer = () => {
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground text-center md:text-left">
-              © {new Date().getFullYear()} Advocacia & Associados. Todos os direitos reservados.
+              © {new Date().getFullYear()} Andrade & Alencar Advogados. Todos os direitos reservados.
             </p>
             <div className="flex gap-4">
               {navigation.legal.map((item) => (
