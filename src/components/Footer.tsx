@@ -1,19 +1,29 @@
-import { Link } from "react-router-dom";
 import { Scale, Mail, Phone, MapPin, Linkedin, Instagram, Facebook } from "lucide-react";
 
 const Footer = () => {
   const navigation = {
     main: [
-      { name: "Início", path: "/" },
-      { name: "Sobre", path: "/sobre" },
-      { name: "Time", path: "/time" },
-      { name: "Áreas de Atuação", path: "/areas" },
-      { name: "Contato", path: "/contato" },
+      { name: "Início", path: "#inicio" },
+      { name: "Sobre", path: "#sobre" },
+      { name: "Time", path: "#time" },
+      { name: "Áreas de Atuação", path: "#areas" },
+      { name: "Contato", path: "#contato" },
     ],
     legal: [
       { name: "Política de Privacidade", path: "#" },
       { name: "Termos de Uso", path: "#" },
     ],
+  };
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (path.startsWith("#")) {
+      e.preventDefault();
+      const targetId = path.substring(1);
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
   };
 
   const socialLinks = [
@@ -23,8 +33,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-secondary border-t border-border">
-      <div className="container mx-auto px-4 py-12">
+    <footer className="bg-secondary/50 backdrop-blur-sm border-t border-border/50">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="space-y-4">
@@ -42,15 +52,16 @@ const Footer = () => {
           {/* Navigation */}
           <div>
             <h3 className="font-serif text-lg font-semibold text-gold mb-4">Navegação</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {navigation.main.map((item) => (
                 <li key={item.name}>
-                  <Link
-                    to={item.path}
-                    className="text-sm text-muted-foreground hover:text-gold transition-colors"
+                  <a
+                    href={item.path}
+                    onClick={(e) => handleClick(e, item.path)}
+                    className="text-sm text-muted-foreground hover:text-gold transition-colors inline-block"
                   >
                     {item.name}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -105,13 +116,13 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               {navigation.legal.map((item) => (
-                <Link
+                <a
                   key={item.name}
-                  to={item.path}
+                  href={item.path}
                   className="text-sm text-muted-foreground hover:text-gold transition-colors"
                 >
                   {item.name}
-                </Link>
+                </a>
               ))}
             </div>
           </div>
