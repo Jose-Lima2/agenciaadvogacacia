@@ -41,7 +41,7 @@ const Footer = () => {
             <div className="flex items-center gap-2">
               <Scale className="h-8 w-8 text-gold" />
               <span className="font-serif text-lg font-bold text-foreground">
-                Andrade & <span className="text-gold">Alencar</span>
+                Advocacia & <span className="text-gold">Associados</span>
               </span>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -73,7 +73,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 text-gold mt-0.5 flex-shrink-0" />
-                <span>R. Piauí, 490 - Sala 10<br />Centro, Imperatriz - MA</span>
+                <span>Av. Central, 1234 - Sala 501<br />Centro, São Paulo - SP</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4 text-gold flex-shrink-0" />
@@ -93,13 +93,13 @@ const Footer = () => {
           {/* Social */}
           <div>
             <h3 className="font-serif text-lg font-semibold text-gold mb-4">Redes Sociais</h3>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="h-10 w-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-gold hover:text-gold-foreground transition-all duration-300"
+                  className="h-10 w-10 rounded-full border border-border/60 bg-transparent flex items-center justify-center text-muted-foreground hover:bg-gold hover:text-gold-foreground hover:border-gold transition-all duration-200 hover:scale-105"
                 >
                   <social.icon className="h-5 w-5" />
                 </a>
@@ -112,18 +112,23 @@ const Footer = () => {
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground text-center md:text-left">
-              © {new Date().getFullYear()} Andrade & Alencar Advogados. Todos os direitos reservados.
+              © {new Date().getFullYear()} Advocacia & Associados. Todos os direitos reservados.
             </p>
-            <div className="flex gap-4">
-              {navigation.legal.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.path}
-                  className="text-sm text-muted-foreground hover:text-gold transition-colors"
-                >
-                  {item.name}
-                </a>
-              ))}
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+              <span>
+                Desenvolvido por <span className="text-foreground font-medium">José Lima</span>
+              </span>
+              <div className="hidden md:flex gap-4">
+                {navigation.legal.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.path}
+                    className="hover:text-gold transition-colors"
+                  >
+                    {item.name}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>

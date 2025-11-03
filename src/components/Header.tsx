@@ -39,25 +39,31 @@ const Header = () => {
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
+    const wasMenuOpen = isMenuOpen;
     setIsMenuOpen(false);
     const targetId = path.substring(1);
     const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    const scrollToTarget = () => {
+      if (!element) return;
+      const headerOffset = window.innerWidth < 768 ? 88 : 96;
+      const y = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    };
+    const delay = wasMenuOpen ? 250 : 0; // aguarda animação fechar no mobile
+    window.setTimeout(scrollToTarget, delay);
   };
 
   const isActive = (path: string) => `#${activeSection}` === path;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50 transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-5">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <Scale className="h-8 w-8 text-gold transition-transform duration-300 group-hover:scale-110" />
-            <span className="font-serif text-xl font-bold text-foreground">
-              Andrade & <span className="text-gold">Alencar</span>
+            <Scale className="h-8 w-8 md:h-9 md:w-9 text-gold transition-transform duration-300 group-hover:scale-110" />
+            <span className="font-serif text-lg md:text-xl font-bold text-foreground tracking-tight">
+              Advocacia & <span className="text-gold">Associados</span>
             </span>
           </Link>
 

@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { toast } from "sonner";
-import { Shield, Users, TrendingUp, Scale, Briefcase, Building, Target, Heart, Award, Linkedin, Mail, MapPin, Phone, Clock, FileText, Globe, Home as HomeIcon } from "lucide-react";
+import { Shield, Users, TrendingUp, Scale, Briefcase, Building, Target, Heart, Award, Linkedin, Mail, MapPin, Phone, Clock, FileText, Globe, Home as HomeIcon, Quote, CheckCircle2, ArrowUp } from "lucide-react";
 
 const Home = () => {
   const [formData, setFormData] = useState({
@@ -200,7 +200,7 @@ const Home = () => {
     {
       icon: MapPin,
       title: "Endereço",
-      content: "R. Piauí, 490 - Sala 10 - Centro\nImperatriz - MA, 65907-100",
+      content: "Av. Central, 1234 - Sala 501 - Centro\nSão Paulo - SP, 01000-000",
     },
     {
       icon: Phone,
@@ -263,7 +263,7 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-secondary">
+      <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-secondary pt-24 md:pt-32">
         {/* Subtle grid pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px]"></div>
         
@@ -280,11 +280,12 @@ const Home = () => {
               transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
               className="space-y-6"
             >
-              <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight">
+              <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
                 Excelência em
                 <span className="text-gold block mt-3">Advocacia</span>
               </h1>
               <div className="h-1 w-24 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+              {/* métricas movidas para grid responsivo abaixo dos CTAs */}
             </motion.div>
             
             <motion.p
@@ -300,15 +301,29 @@ const Home = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-5 justify-center pt-6"
+              className="flex flex-col sm:flex-row gap-4 justify-center pt-6"
             >
-              <Button variant="hero" size="lg" className="text-base" asChild>
+              <Button variant="hero" size="lg" className="text-base w-full sm:w-auto" asChild>
                 <a href="#contato">Agendar Consulta</a>
               </Button>
-              <Button variant="outline-gold" size="lg" className="text-base" asChild>
+              <Button variant="outline-gold" size="lg" className="text-base w-full sm:w-auto" asChild>
                 <a href="#sobre">Conheça o Escritório</a>
               </Button>
             </motion.div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 max-w-xl mx-auto text-sm text-muted-foreground">
+              <div className="flex items-center gap-2 justify-center">
+                <Shield className="h-5 w-5 text-gold" />
+                <span>20+ anos de experiência</span>
+              </div>
+              <div className="flex items-center gap-2 justify-center">
+                <TrendingUp className="h-5 w-5 text-gold" />
+                <span>Alta taxa de sucesso</span>
+              </div>
+              <div className="flex items-center gap-2 justify-center col-span-2 sm:col-span-1">
+                <Users className="h-5 w-5 text-gold" />
+                <span>Atendimento humanizado</span>
+              </div>
+            </div>
           </motion.div>
         </div>
 
@@ -318,7 +333,7 @@ const Home = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 md:py-32 bg-secondary/50">
+      <section className="py-16 md:py-20 bg-secondary/40">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             {...fadeInUp}
@@ -358,57 +373,81 @@ const Home = () => {
       </section>
 
       {/* Sobre Nós */}
-      <section id="sobre" className="py-24 md:py-32">
+      <section id="sobre" className="py-16 md:py-20 scroll-mt-24 md:scroll-mt-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto">
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="space-y-12"
-            >
-              <div className="text-center space-y-6">
-                <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center max-w-7xl mx-auto"
+          >
+            <div className="order-2 lg:order-1 space-y-6">
+              <div className="space-y-4">
+                <h2 className="font-serif text-4xl md:text-5xl font-bold tracking-tight">
                   Sobre <span className="text-gold">Nós</span>
                 </h2>
-                <div className="h-1 w-20 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent"></div>
-                <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                  Tradição, experiência e compromisso com a excelência jurídica há mais de duas décadas.
-                </p>
+                <div className="h-1 w-20 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
               </div>
-              
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3, duration: 0.8 }}
-                className="space-y-8 text-lg md:text-xl text-muted-foreground leading-relaxed"
-              >
-                <p className="first-letter:text-5xl first-letter:font-serif first-letter:text-gold first-letter:mr-2 first-letter:float-left">
-                  Fundado há mais de 20 anos, nosso escritório nasceu do compromisso de três sócios
-                  visionários em oferecer assessoria jurídica de excelência, pautada pela ética,
-                  transparência e resultados concretos.
-                </p>
-                <p>
-                  Ao longo de nossa trajetória, construímos uma reputação sólida no mercado jurídico,
-                  defendendo com dedicação os interesses de clientes em casos complexos e desafiadores.
-                  Nossa atuação é marcada pela combinação entre experiência tradicional e inovação
-                  estratégica.
-                </p>
-                <p>
-                  Hoje, somos reconhecidos pela qualidade técnica, atendimento personalizado e
-                  compromisso inabalável com a justiça. Cada caso é tratado com atenção única,
-                  buscando sempre as melhores soluções jurídicas para nossos clientes.
-                </p>
-              </motion.div>
-            </motion.div>
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                Tradição, experiência e compromisso com a excelência jurídica há mais de duas décadas.
+                Atuamos com foco em resultados, estratégia e atendimento humano.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="rounded-xl bg-card/50 border border-border/50 p-5 backdrop-blur-sm">
+                  <p className="text-sm text-muted-foreground">Nossa essência</p>
+                  <p className="mt-1">Ética, transparência e estratégia em cada caso.</p>
+                </div>
+                <div className="rounded-xl bg-card/50 border border-border/50 p-5 backdrop-blur-sm">
+                  <p className="text-sm text-muted-foreground">Atuação</p>
+                  <p className="mt-1">Equipe experiente e multidisciplinar.</p>
+                </div>
+              </div>
+            </div>
+            <div className="order-1 lg:order-2">
+              <Card className="bg-card/50 border-border/50 backdrop-blur-sm overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-[4/3] bg-gradient-to-br from-secondary via-muted to-secondary"></div>
+                </CardContent>
+              </Card>
+              <p className="text-sm text-muted-foreground mt-3">Espaço reservado para foto da equipe/ escritório.</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Depoimentos */}
+      <section className="py-16 md:py-20 bg-secondary/40">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4">O que nossos clientes dizem</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Resultados que geram confiança e relacionamentos duradouros.</p>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto">
+            {[1,2,3].map((i) => (
+              <Card key={i} className="bg-card/50 border-border/50 backdrop-blur-sm hover:shadow-gold-glow transition-all">
+                <CardContent className="p-8 space-y-5">
+                  <Quote className="h-8 w-8 text-gold" />
+                  <p className="text-muted-foreground">“Atendimento excelente, condução segura do processo e resultado acima do esperado.”</p>
+                  <div className="pt-2">
+                    <p className="font-medium">Cliente Satisfeito</p>
+                    <p className="text-sm text-muted-foreground">Empresarial</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Valores */}
-      <section className="py-24 md:py-32 bg-secondary/30">
+      <section className="py-16 md:py-20 bg-secondary/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -451,7 +490,7 @@ const Home = () => {
       </section>
 
       {/* Time */}
-      <section id="time" className="py-24 md:py-32">
+      <section id="time" className="py-16 md:py-20 scroll-mt-24 md:scroll-mt-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -470,7 +509,7 @@ const Home = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {team.map((member, index) => (
               <motion.div
                 key={member.name}
@@ -481,9 +520,9 @@ const Home = () => {
               >
                 <Card className="h-full border-border/50 hover:border-gold/50 transition-all duration-500 group overflow-hidden bg-card/30 backdrop-blur-sm hover:shadow-gold-glow">
                   <CardContent className="p-0">
-                    <div className="aspect-[4/5] bg-gradient-to-br from-secondary via-muted to-secondary relative overflow-hidden">
+                    <div className="aspect-[4/3] bg-gradient-to-br from-secondary via-muted to-secondary relative overflow-hidden md:max-h-[320px]">
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-32 h-32 rounded-full bg-gold/20 flex items-center justify-center">
+                        <div className="w-24 h-24 rounded-full bg-gold/20 flex items-center justify-center">
                           <span className="text-6xl font-serif font-bold text-gold">
                             {member.name.charAt(0)}
                           </span>
@@ -492,9 +531,9 @@ const Home = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
 
-                    <div className="p-8 space-y-5">
+                    <div className="p-6 space-y-4">
                       <div className="space-y-2">
-                        <h3 className="font-serif text-2xl md:text-3xl font-bold">{member.name}</h3>
+                        <h3 className="font-serif text-2xl font-bold">{member.name}</h3>
                         <p className="text-gold font-semibold text-base">{member.role}</p>
                       </div>
                       <p className="text-muted-foreground leading-relaxed">{member.bio}</p>
@@ -544,7 +583,7 @@ const Home = () => {
       </section>
 
       {/* Áreas de Atuação */}
-      <section id="areas" className="py-24 md:py-32 bg-secondary/30">
+      <section id="areas" className="py-16 md:py-20 bg-secondary/30 scroll-mt-24 md:scroll-mt-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -621,156 +660,88 @@ const Home = () => {
       </section>
 
       {/* Contato */}
-      <section id="contato" className="py-24 md:py-32">
+      <section id="contato" className="py-16 md:py-20 scroll-mt-24 md:scroll-mt-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-20"
+            className="text-center mb-12"
           >
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
+            <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4 tracking-tight">
               Entre em <span className="text-gold">Contato</span>
             </h2>
-            <div className="h-1 w-20 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent mb-8"></div>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Estamos prontos para ouvir você e oferecer a melhor solução jurídica para suas
-              necessidades.
+              Estamos prontos para ouvir você e oferecer a melhor solução jurídica.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-20">
-            {contactInfo.map((info, index) => (
-              <motion.div
-                key={info.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-              >
-                <Card className="h-full border-border/50 hover:border-gold/50 transition-all duration-500 group bg-card/30 backdrop-blur-sm hover:shadow-gold-glow">
-                  <CardContent className="p-8 text-center space-y-4">
-                    <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-gold/10 to-gold/5 flex items-center justify-center mx-auto group-hover:from-gold group-hover:to-gold/90 transition-all duration-500 group-hover:scale-110">
-                      <info.icon className="h-8 w-8 text-gold group-hover:text-gold-foreground transition-colors duration-500" />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+            <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+              <CardContent className="p-8 space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {contactInfo.map((info) => (
+                    <div key={info.title} className="flex items-start gap-3">
+                      <div className="h-12 w-12 rounded-xl bg-gold/10 flex items-center justify-center">
+                        <info.icon className="h-6 w-6 text-gold" />
+                      </div>
+                      <div>
+                        <p className="font-serif font-semibold">{info.title}</p>
+                        {info.link ? (
+                          <a href={info.link} className="text-sm text-muted-foreground hover:text-gold whitespace-pre-line">
+                            {info.content}
+                          </a>
+                        ) : (
+                          <p className="text-sm text-muted-foreground whitespace-pre-line">{info.content}</p>
+                        )}
+                      </div>
                     </div>
-                    <h3 className="font-serif text-xl font-bold">{info.title}</h3>
-                    {info.link ? (
-                      <a
-                        href={info.link}
-                        className="text-sm text-muted-foreground hover:text-gold transition-colors block whitespace-pre-line leading-relaxed"
-                      >
-                        {info.content}
-                      </a>
-                    ) : (
-                      <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
-                        {info.content}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="max-w-3xl mx-auto"
-          >
-            <Card className="border-border/50 bg-card/30 backdrop-blur-sm shadow-elegant">
-              <CardContent className="p-8 md:p-12 lg:p-16">
-                <div className="text-center mb-10">
-                  <h3 className="font-serif text-3xl md:text-4xl font-bold mb-4">
-                    Envie sua <span className="text-gold">Mensagem</span>
-                  </h3>
-                  <div className="h-1 w-16 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                  ))}
                 </div>
-                <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="rounded-xl border border-border/50 bg-muted/20 h-48 flex items-center justify-center">
+                  <span className="text-sm text-muted-foreground">Prévia do mapa / imagem do escritório</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+              <CardContent className="p-8">
+                <h3 className="font-serif text-2xl md:text-3xl font-bold mb-6">Envie sua mensagem</h3>
+                <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="name">Nome Completo *</Label>
-                      <Input
-                        id="name"
-                        placeholder="Seu nome"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                      />
+                      <Input id="name" placeholder="Seu nome" value={formData.name} onChange={handleChange} required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">Email *</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="seu@email.com"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                      />
+                      <Input id="email" type="email" placeholder="seu@email.com" value={formData.email} onChange={handleChange} required />
                     </div>
                   </div>
-
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="phone">Telefone</Label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        placeholder="(11) 99999-9999"
-                        value={formData.phone}
-                        onChange={handleChange}
-                      />
+                      <Input id="phone" type="tel" placeholder="(99) 99999-9999" value={formData.phone} onChange={handleChange} />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="subject">Assunto</Label>
-                      <Input
-                        id="subject"
-                        placeholder="Assunto da mensagem"
-                        value={formData.subject}
-                        onChange={handleChange}
-                      />
+                      <Input id="subject" placeholder="Assunto da mensagem" value={formData.subject} onChange={handleChange} />
                     </div>
                   </div>
-
                   <div className="space-y-2">
                     <Label htmlFor="message">Mensagem *</Label>
-                    <Textarea
-                      id="message"
-                      placeholder="Descreva sua necessidade jurídica..."
-                      className="min-h-[150px]"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                    />
+                    <Textarea id="message" placeholder="Descreva sua necessidade jurídica..." className="min-h-[140px]" value={formData.message} onChange={handleChange} required />
                   </div>
-
-                  <Button type="submit" variant="hero" size="lg" className="w-full">
-                    Enviar Mensagem
-                  </Button>
+                  <Button type="submit" variant="hero" size="lg" className="w-full">Enviar Mensagem</Button>
                 </form>
               </CardContent>
             </Card>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Map */}
-      <section className="py-0">
-        <div className="h-96 bg-muted relative overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary/50 to-background/50 backdrop-blur-sm">
-            <div className="text-center space-y-2">
-              <MapPin className="h-16 w-16 text-gold mx-auto mb-4" />
-              <p className="text-lg font-semibold">Localização do Escritório</p>
-              <p className="text-sm text-muted-foreground">
-                R. Piauí, 490 - Sala 10 - Centro, Imperatriz - MA
-              </p>
-            </div>
           </div>
         </div>
       </section>
+
+      {/* Map removed: substituído por prévia na sessão de contato */}
     </div>
   );
 };
